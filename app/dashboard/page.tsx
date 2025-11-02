@@ -269,6 +269,7 @@ interface PredictionResponse {
 
 const PLANTS = ["Aloe Vera", "Money Plant", "Rose"]
 const API_BASE_URL = "https://iot-backend-qawt.onrender.com"
+// const API_BASE_URL = "http://127.0.0.1:8000"
 
 export default function Dashboard() {
   const [plantName, setPlantName] = useState("Aloe Vera")
@@ -337,7 +338,7 @@ export default function Dashboard() {
     setPredicting(true)
     setError(null)
     try {
-      const response = await fetch(`${API_BASE_URL}/predict`, {
+      const response = await fetch(`${API_BASE_URL}/predict/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -378,7 +379,7 @@ export default function Dashboard() {
             </p>
           </div>
 
-          <Card className="p-6 mb-8">
+          {/* <Card className="p-6 mb-8">
             <label className="block text-sm font-medium mb-3">Select Plant</label>
             <Select value={plantName} onValueChange={setPlantName}>
               <SelectTrigger className="w-full md:w-64">
@@ -392,7 +393,14 @@ export default function Dashboard() {
                 ))}
               </SelectContent>
             </Select>
-          </Card>
+          </Card> */}
+           {/* Plant Info */}
+          {sensorData && (
+            <Card className="p-6 mb-8">
+              <h2 className="text-xl font-semibold">Plant Name</h2>
+              <p className="text-2xl font-bold mt-2">{sensorData.plant_name}</p>
+            </Card>
+          )}
 
           {error && (
             <Card className="p-4 mb-8 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 flex gap-3">
